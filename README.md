@@ -1,6 +1,6 @@
 # Translate Anywhere (Violentmonkey)
 
-A userscript that translates selected text, pictures and whole web pages, right where you're reading.
+This userscript translates selected text, pictures and whole web pages without you leaving the page.
 
 ## Install
 
@@ -18,26 +18,26 @@ In Chrome-based browsers, Violentmonkey may first ask you to allow user scripts 
 | Alt+S | Translates a picture: drag a box over it, or click it |
 | Esc | Closes the translation |
 
-The Violentmonkey menu has the same actions, plus the language to translate to (English by default), your API keys, and a switch for the "Translate" button.
+The same actions are in the Violentmonkey menu. That's also where you pick the language to translate to (English by default), add your API keys, and turn the "Translate" button on or off.
 
 ### API keys
 
 Selected text and whole pages work without a key, through Google Translate. With a key from [Groq](https://console.groq.com/keys) or [Google Gemini](https://aistudio.google.com/apikey), selected text is translated by an AI model, which handles slang and typos better. Pictures always need one of the two.
 
-Set the key in the Violentmonkey menu. With both keys, Groq goes first and Gemini is the backup.
+Set your key in the Violentmonkey menu. If you add both, Groq is used first and Gemini is the backup.
 
 ## Privacy
 
-Nothing is sent until you ask for a translation. Then the text or picture goes to the translator that's used: Groq, Google Gemini or Google Translate. Whole pages always go to Google Translate, including the text in embedded frames and the text you scroll to while translation is on.
+Nothing is sent until you ask for a translation. The text or picture then goes to whichever translator is used (Groq, Google Gemini or Google Translate). Whole pages always go to Google Translate, along with text in embedded frames and anything you scroll to while translation is on.
 
 Your API keys are saved in Violentmonkey's storage, not in the script.
 
 ## Known limits
 
-- When Google refuses requests for a while, the rest of the page waits. The script keeps trying and continues by itself.
+- If Google refuses requests for a while, the rest of the page stays untranslated until it accepts them again. The script keeps retrying by itself.
 - Code blocks, text boxes and parts a site marks as "don't translate" are left alone.
 - Frames without a web address of their own may stay untranslated.
-- If a site copies text that's already translated, Alt+W can't turn that copy back. Reload the page.
+- If a site copies text that's already translated, Alt+W can't turn that copy back, so you have to reload the page.
 
 ## License
 
